@@ -25,7 +25,7 @@ for training and evaluation, and the small scripts that produce the tables and c
 | `notebooks/01_YOLOv5s_3seeds_Colab.ipynb` | YOLOv5s baseline: 3 seeds, test evaluation, mean and SD |
 | `notebooks/02_ablation_modules_3seeds_Colab.ipynb` | Module ablation, 3 seeds per configuration (Table 7) |
 | `notebooks/03_YOLOv8s_control_Colab.ipynb` | YOLOv8s runs. Only the unmodified YOLOv8s control is reported in the paper |
-| `notebooks/04_YOLO26s_3seeds_Colab.ipynb` | YOLO26 (Ultralytics 8.4.226): 3 seeds, test evaluation. Only YOLO26s is reported; the YOLO26n runs are not used |
+| `notebooks/04_YOLO26s_3seeds_Colab.ipynb` | YOLO26 (Ultralytics 8.4.226): 3 seeds, test evaluation. Only YOLO26s is reported.
 | `notebooks/05_DepthMatched_3seeds_Colab.ipynb` | Depth-matched baseline (plain C3 blocks): 3 seeds, test evaluation with per-class AP |
 | `results/` | Per-seed test results: `test_map50_per_seed.csv` (Table 4), `depth_matched_test_metrics.csv`, `yolov8s_stock_test_per_seed.csv`, `YOLO26_individual_test_results.csv` |
 | `docs/model_summary_PhenoLite-ECA.txt` | Layer table printed by the YOLOv5 training script |
@@ -48,6 +48,12 @@ python train.py --cfg models/phenolite_eca.yaml --weights yolov5s.pt --data data
 Only layers whose shapes match `yolov5s.pt` are initialised from it; the other layers start from random weights.
 Training settings used for every model: 50 epochs, batch size 32, image size 640, seeds 0, 1 and 2, best checkpoint by validation
 fitness, one evaluation on the test split (144 images).
+
+## Not included
+
+* Exploratory models that are not in the paper (PhenoGhost, PhenoLite-MCE, PhenoLite5, PhenoMorph and others).
+* The original training notebook of the three PhenoLite-ECA seeds (runs `full_gated_s0-2`): not kept. `notebooks/00_PhenoLite-ECA_3seeds_Colab.ipynb` is rebuilt from the run logs and the logged graph; the weights themselves are not included.
+* Notebook 02 (ablation, Table 7) defines its own module version (`models/pheno_eca.py`: `PhenoAttn`, `C3_Pheno`, `C3_PhenoECA` with the ECA after the residual) and uses the "thesis" recipe, so it is not the code of `models/phenolite_modules.py`.
 
 ## What was checked
 
@@ -94,14 +100,6 @@ which expects mAP@50 of 93.1 % on the validation split (from the training log) a
 Consequences for the statements in the paper: PhenoLite (P3) and PhenoLiteECA (P5) are exact identities at initialisation (alpha = 0); the ECA block at P4 is not, because
 the sigmoid gate rescales the features from the first step.
 
-## Not included
-
-* Exploratory models that are not in the paper (PhenoGhost, PhenoLite-MCE, PhenoLite5, PhenoMorph and others).
-* The original training notebook of the three PhenoLite-ECA seeds (runs `full_gated_s0-2`): not kept. `notebooks/00_PhenoLite-ECA_3seeds_Colab.ipynb` is rebuilt from the
-  run logs and the logged graph; the weights themselves are not included.
-* Notebook 02 (ablation, Table 7) defines its own module version (`models/pheno_eca.py`: `PhenoAttn`, `C3_Pheno`, `C3_PhenoECA` with the ECA after the residual) and uses
-  the "thesis" recipe, so it is not the code of `models/phenolite_modules.py`.
-
 ## Training differences between the compared models
 
 * YOLOv5s, the depth-matched baseline and PhenoLite-ECA: YOLOv5s framework defaults (`hyp.scratch-low.yaml`, SGD), 50 epochs, batch 32, image size 640,
@@ -116,13 +114,7 @@ the sigmoid gate rescales the features from the first step.
 
 The Bhutanese greenhouse images are not public at present. The public fruiting images come from the Tomato Maturity Detection and Quality
 Grading Dataset (Khatun et al., 2023, CC BY 4.0, https://doi.org/10.17632/s42kpg8h37.1). Dataset composition (images and boxes per class and
-split) is in Table 1 of the paper; `scripts/count_dataset.py` reproduces it from the label files. Trained weights are available from the corresponding
-author on request.
+split) is in Table 1 of the paper; `scripts/count_dataset.py` reproduces it from the label files. Trained weights are available from the corresponding author on request.
 
-## Licence
 
-The modules patch YOLOv5 (Ultralytics, AGPL-3.0), so this repository is released under the GNU AGPL-3.0 (file `LICENSE`).
 
-## Citation
-
-Add the final reference once the article is published.
