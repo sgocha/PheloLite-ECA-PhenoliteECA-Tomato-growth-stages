@@ -1,0 +1,22 @@
+model,seed,test_map50_percent
+PhenoLite-ECA,0,89.4
+PhenoLite-ECA,1,92.3
+PhenoLite-ECA,2,91.8
+YOLOv5s,0,91.1
+YOLOv5s,1,92.3
+YOLOv5s,2,92.0
+YOLOv5s (second set),0,93.6
+YOLOv5s (second set),1,91.6
+YOLOv5s (second set),2,91.4
+Depth-matched,0,90.4
+Depth-matched,1,88.3
+Depth-matched,2,90.9
+YOLOv8s,0,91.621
+YOLOv8s,1,92.271
+YOLOv8s,2,91.385
+YOLO26s,0,94.585
+YOLO26s,1,93.498
+YOLO26s,2,94.109
+YOLO26n,0,91.696
+YOLO26n,1,95.276
+YOLO26n,2,92.450

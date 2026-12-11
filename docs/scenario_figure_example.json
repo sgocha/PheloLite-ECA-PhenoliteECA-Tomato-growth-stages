@@ -1,0 +1,9 @@
+{
+  "rows": ["vegetative", "flowering", "fruiting"],
+  "cols": ["bright light", "dim light", "occlusion"],
+  "images": {
+    "vegetative": {"bright light": "/content/dataset/Tomato-dataset26/test/images/EXAMPLE1.jpg", "dim light": "/content/dataset/Tomato-dataset26/test/images/EXAMPLE2.jpg", "occlusion": "/content/dataset/Tomato-dataset26/test/images/EXAMPLE3.jpg"},
+    "flowering":  {"bright light": "", "dim light": "", "occlusion": ""},
+    "fruiting":   {"bright light": "", "dim light": "", "occlusion": ""}
+  }
+}
